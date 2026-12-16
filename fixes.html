@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Fix · IronVault Bank</title>
+<meta name="claude:search" content="IronVault Bank: an intentionally vulnerable training website for a fictional bank that demonstrates the OWASP Top 10:2025 web vulnerabilities. Visitors try each attack in a vulnerable mode, then switch to a secure mode, with real banking incidents and fixes. Security lab, educational demo, university project.">
+<meta name="description" content="IronVault Bank — an intentionally vulnerable training demo of the OWASP Top 10:2025 on a fictional bank. Fake data only.">
+<meta name="theme-color" content="#060910">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="banner"></div>
+<header id="header"></header>
+<noscript><div class="wrap"><div class="card">JavaScript is required to run the labs.</div></div></noscript>
+<main class="wrap">
+  <section class="hero" style="grid-template-columns:1fr auto">
+    <div>
+      <span class="pill mint">HOW TO FIX</span>
+      <h1>Patch every hole.</h1>
+      <p class="lead">For each of the ten risks: why it happens, the vulnerable code next to the fixed code, and a practical checklist a development team can apply. In the Attack Lab you can always switch to <b style="color:var(--green)">Secure mode</b> to see the fix working.</p>
+    </div>
+    <div class="hero-visual" id="fixLogo" style="width:170px"></div>
+  </section>
+  <div class="card" style="margin:14px 0 22px">
+    <div class="eyebrow">Ground rules</div>
+    <h2>Principles that stop most of the Top 10</h2>
+    <ul>
+      <li><b>Never trust the browser:</b> every important check (permission, amount, balance) happens on the server.</li>
+      <li><b>Deny by default:</b> allow only what is explicitly permitted, and fail closed on errors.</li>
+      <li><b>Least privilege:</b> for users, for the database and for cloud services.</li>
+      <li><b>Defense in depth:</b> MFA, encryption, logging and alerting. If one layer fails, the next one holds.</li>
+      <li><b>Security is part of design:</b> threat modelling, code review and penetration testing before launch.</li>
+    </ul>
+    <div class="chips" id="jump"></div>
+  </div>
+  <div id="fixList"></div>
+</main>
+<footer id="footer"></footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/data.js"></script>
+<script>
+  KB.shell("fixes");
+  document.getElementById("fixLogo").innerHTML = KB.logo({ cls: "logo-big" });
+  document.getElementById("jump").innerHTML = VULNS.map(function (v) { return '<a class="chip" style="text-decoration:none" href="#' + v.id + '">' + v.icon + " " + v.id + "</a>"; }).join("");
+  document.getElementById("fixList").innerHTML = VULNS.map(function (v) {
+    return '<section class="card" id="' + v.id + '" style="margin-bottom:18px;scroll-margin-top:90px">' +
+      '<div class="lab-head"><div class="icon" style="--accent:' + v.color + '">' + v.icon + '</div><div><div class="pill">' + v.code + '</div><h2 style="margin:0">' + v.en + '</h2></div></div>' +
+      '<p><b>Why it happens:</b> ' + KB.esc(v.what) + '</p>' +
+      '<div class="grid grid-2"><div><div class="pill red">❌ BEFORE</div><pre>' + KB.esc(v.vulnCode) + '</pre></div>' +
+      '<div><div class="pill mint">✅ AFTER</div><pre>' + KB.esc(v.fixCode) + '</pre></div></div>' +
+      '<h3>Fix checklist</h3><ol>' + v.fix.map(function (s) { return "<li>" + KB.esc(s) + "</li>"; }).join("") + "</ol>" +
+      '<div class="actions"><a class="btn red small" href="lab.html?v=' + v.id + '">Run the attack</a><a class="btn mint small" href="lab.html?v=' + v.id + '&mode=secure">See the secure version</a>' +
+      '<a class="btn ghost small" href="https://owasp.org/Top10/2025/" target="_blank" rel="noopener">OWASP ↗</a></div></section>';
+  }).join("");
+  if (location.hash) { var t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+</script>
+</body>
+</html>

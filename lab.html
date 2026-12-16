@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attack Lab · IronVault Bank</title>
+<meta name="claude:search" content="IronVault Bank: an intentionally vulnerable training website for a fictional bank that demonstrates the OWASP Top 10:2025 web vulnerabilities. Visitors try each attack in a vulnerable mode, then switch to a secure mode, with real banking incidents and fixes. Security lab, educational demo, university project.">
+<meta name="description" content="IronVault Bank — an intentionally vulnerable training demo of the OWASP Top 10:2025 on a fictional bank. Fake data only.">
+<meta name="theme-color" content="#060910">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="banner"></div>
+<header id="header"></header>
+<noscript><div class="wrap"><div class="card">JavaScript is required to run the labs.</div></div></noscript>
+<main class="wrap" id="labPage">
+  <nav class="lab-nav" id="labNav" aria-label="Labs"></nav>
+  <div class="lab-head" id="labHead"></div>
+  <div class="lab-grid">
+    <div class="card" id="info"></div>
+    <div class="card mode-vuln" id="demoCard">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 style="margin:0">Live demo</h2>
+        <div class="mode-switch" role="group" aria-label="Mode">
+          <button type="button" class="vuln on" data-mode="vuln">⚠ Vulnerable</button>
+          <button type="button" class="secure" data-mode="secure">🛡 Secure</button>
+        </div>
+      </div>
+      <div class="mode-note muted" id="modeNote"></div>
+      <p id="demoIntro" style="margin:10px 0 14px"></p>
+      <div id="demo"></div>
+    </div>
+  </div>
+  <div class="actions" style="justify-content:space-between;margin-top:24px" id="pager"></div>
+</main>
+<footer id="footer"></footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/md5.js"></script>
+<script src="assets/js/labs.js"></script>
+<script>
+(function () {
+  KB.shell("labs");
+  var params = new URLSearchParams(location.search);
+  var idx = Math.max(0, VULNS.findIndex(function (v) { return v.id === (params.get("v") || "A01").toUpperCase(); }));
+  var v = VULNS[idx], mode = params.get("mode") === "secure" ? "secure" : "vuln";
+  document.title = v.code + " " + v.en + " · IronVault Bank";
+  document.getElementById("labNav").innerHTML = VULNS.map(function (x) {
+    return '<a href="lab.html?v=' + x.id + '" class="' + (x.id === v.id ? "active" : "") + '" title="' + x.en + '">' + x.icon + " " + x.id + "</a>";
+  }).join("");
+  document.getElementById("labHead").innerHTML = '<div class="icon" style="--accent:' + v.color + '">' + v.icon + '</div><div><div class="pill">' + v.code + '</div><h1>' + v.en + '</h1></div>';
+  function list(arr, cls) { return '<ol class="' + cls + '">' + arr.map(function (s) { return "<li>" + KB.esc(s) + "</li>"; }).join("") + "</ol>"; }
+  document.getElementById("info").innerHTML =
+    '<div class="eyebrow">Briefing</div><h2>What is it?</h2><p>' + KB.esc(v.what) + '</p>' +
+    '<div class="info-block"><h3>🎯 Attack steps</h3>' + list(v.try, "steps") + '</div>' +
+    '<div class="info-block"><h3>🏦 It really happened: ' + KB.esc(v.incident.title) + '</h3><div class="incident"><p style="margin:0">' + KB.esc(v.incident.text) + '</p>' +
+    '<div class="sources small" style="margin-top:8px"><b>Sources:</b><ul style="margin:4px 0">' + v.incident.sources.map(function (s) {
+      return '<li><a href="' + s.url + '" target="_blank" rel="noopener">' + KB.esc(s.label) + "</a></li>"; }).join("") + "</ul></div></div></div>" +
+    '<div class="info-block"><h3>🛠 The fix in brief</h3><ul class="fixes">' + v.fix.map(function (s) { return "<li>" + KB.esc(s) + "</li>"; }).join("") + "</ul>" +
+    '<a class="btn small" href="fixes.html#' + v.id + '">Full walkthrough on How to Fix →</a></div>';
+  document.getElementById("demoIntro").textContent = v.demo;
+  var prev = VULNS[idx - 1], next = VULNS[idx + 1];
+  document.getElementById("pager").innerHTML =
+    (prev ? '<a class="btn ghost" href="lab.html?v=' + prev.id + '">← ' + prev.id + " " + prev.en + "</a>" : "<span></span>") +
+    (next ? '<a class="btn orange" href="lab.html?v=' + next.id + '">' + next.id + " " + next.en + " →</a>" : '<a class="btn orange" href="fixes.html">How to Fix →</a>');
+  var card = document.getElementById("demoCard"), note = document.getElementById("modeNote");
+  function run() {
+    if (LABS._cleanup) { LABS._cleanup(); LABS._cleanup = null; }
+    card.className = "card mode-" + mode;
+    card.querySelectorAll(".mode-switch button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-mode") === mode); });
+    note.innerHTML = mode === "vuln" ? "You are attacking the <b style=\"color:var(--red)\">vulnerable</b> build of the bank." : "You are now on the <b style=\"color:var(--green)\">secure</b> build. Try the same attack.";
+    LABS[v.id](document.getElementById("demo"), mode);
+    var u = new URL(location.href); u.searchParams.set("v", v.id);
+    if (mode === "secure") u.searchParams.set("mode", "secure"); else u.searchParams.delete("mode");
+    try { history.replaceState(null, "", u); } catch (e) { /* file:// pages may not allow this */ }
+  }
+  card.querySelectorAll(".mode-switch button").forEach(function (b) {
+    b.addEventListener("click", function () { mode = b.getAttribute("data-mode"); run(); });
+  });
+  run();
+})();
+</script>
+</body>
+</html>

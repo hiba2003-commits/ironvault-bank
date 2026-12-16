@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IronVault Bank — OWASP Top 10:2025 Attack Lab</title>
+<meta name="claude:search" content="IronVault Bank: an intentionally vulnerable training website for a fictional bank that demonstrates the OWASP Top 10:2025 web vulnerabilities. Visitors try each attack in a vulnerable mode, then switch to a secure mode, with real banking incidents and fixes. Security lab, educational demo, university project.">
+<meta name="description" content="IronVault Bank — an intentionally vulnerable training demo of the OWASP Top 10:2025 on a fictional bank. Fake data only.">
+<meta name="theme-color" content="#060910">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="banner"></div>
+<header id="header"></header>
+<noscript><div class="wrap"><div class="card">JavaScript is required to run the labs.</div></div></noscript>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="pill">OWASP TOP 10 · 2025 EDITION</span>
+      <h1>Break the bank.<br><span class="grad">Then lock it down.</span></h1>
+      <p class="lead">IronVault is a fictional bank built with security holes <b>on purpose</b>. Each lab puts you in the attacker's seat for one of the ten most critical web application risks, shows how the same flaw hit real banks and financial firms, then lets you flip to the hardened version and watch the attack fail.</p>
+      <div class="actions">
+        <a class="btn orange" href="lab.html?v=A01">Launch the Attack Lab →</a>
+        <a class="btn" href="fixes.html">How to Fix</a>
+        <a class="btn ghost" href="docs/IronVault-Bank-Documentation.pdf" target="_blank" rel="noopener">Documentation (PDF)</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>10</b><span>Live attack labs</span></div>
+        <div class="stat"><b>11</b><span>Real incidents</span></div>
+        <div class="stat"><b>2</b><span>Modes per lab</span></div>
+        <div class="stat"><b>0</b><span>Bytes sent anywhere</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" id="heroLogo"></div>
+  </section>
+
+  <section class="grid grid-3" style="margin-top:34px">
+    <div class="card"><div class="eyebrow">Step 01</div><h3>Pick a vulnerability</h3><p class="muted">Ten labs, each a small feature of the IronVault online banking app.</p></div>
+    <div class="card"><div class="eyebrow" style="color:var(--red)">Step 02</div><h3>Attack in Vulnerable mode</h3><p class="muted">Follow the steps and watch money or data walk out the door. Everything is fake and stays in your browser.</p></div>
+    <div class="card"><div class="eyebrow" style="color:var(--green)">Step 03</div><h3>Defend in Secure mode</h3><p class="muted">Run the exact same attack against the fixed code and see it blocked, with the before/after code.</p></div>
+  </section>
+
+  <div class="section-title"><div><div class="eyebrow">The threat map</div><h2>OWASP Top 10:2025</h2></div><a class="btn small ghost" href="https://owasp.org/Top10/2025/" target="_blank" rel="noopener">Official list ↗</a></div>
+  <div class="grid grid-auto" id="vulnGrid"></div>
+
+  <section class="grid grid-2" style="margin-top:34px">
+    <div class="card">
+      <div class="eyebrow">Customers</div>
+      <h2>Who banks at IronVault</h2>
+      <p class="muted small">Every customer is invented. They are the victims and test accounts in the labs.</p>
+      <div class="table-scroll"><table class="data" id="usersTable"></table></div>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Rules of engagement</div>
+      <h2>Play fair</h2>
+      <div class="callout pink">This site <b>never talks to a server</b>. Every "attack" is a simulation running in your browser on made-up data.</div>
+      <div class="callout">Testing any real system without the owner's written permission is <b>illegal</b>. Use these ideas to learn and to defend.</div>
+      <div class="callout mint">Official source: <a href="https://owasp.org/Top10/2025/" target="_blank" rel="noopener">owasp.org/Top10/2025</a></div>
+    </div>
+  </section>
+</main>
+<footer id="footer"></footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/data.js"></script>
+<script>
+  KB.shell("home");
+  document.getElementById("heroLogo").innerHTML = KB.logo({ cls: "logo-big" });
+  document.getElementById("vulnGrid").innerHTML = VULNS.map(function (v) {
+    return '<a class="vuln-card" style="--accent:' + v.color + '" href="lab.html?v=' + v.id + '">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center"><div class="icon">' + v.icon + '</div><div class="code">' + v.code + '</div></div>' +
+      '<h3>' + v.en + '</h3><p>' + v.short + '</p><div class="go">Run the attack →</div></a>';
+  }).join("");
+  document.getElementById("usersTable").innerHTML = '<tr><th>Name</th><th>Username</th><th>Account</th></tr>' +
+    KB.USERS.map(function (u) { return '<tr><td>' + u.name + '</td><td class="mono">' + u.username + '</td><td class="mono">IVB-' + u.id + '</td></tr>'; }).join("");
+</script>
+</body>
+</html>
