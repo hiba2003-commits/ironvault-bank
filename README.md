@@ -1,5 +1,7 @@
 # IronVault Bank — OWASP Top 10:2025 Attack Lab
 
+By Hiba Al-Shawish
+
 **An intentionally vulnerable training website that demonstrates the OWASP Top 10:2025 on a fictional bank.**
 *Break the bank. Then lock it down.*
 

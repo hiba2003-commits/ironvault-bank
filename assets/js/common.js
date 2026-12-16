@@ -42,7 +42,7 @@
     { id: 1001, username: "ahmad", name: "Ahmad", password: "ahmad2024", balance: 3250.0,
       tx: [["Monthly salary", +1200], ["Supermarket", -86.4], ["Electricity bill", -42.5]] },
     { id: 1002, username: "hiba", name: "Hiba", password: "Vault#2026", balance: 1480.75,
-      tx: [["Transfer from Duaa", +150], ["University bookstore", -23.0], ["Morning coffee", -3.5]] },
+      tx: [["Transfer from Duaa", +150], ["Bookstore", -23.0], ["Morning coffee", -3.5]] },
     { id: 1003, username: "duaa", name: "Duaa", password: "123456", balance: 5920.1,
       tx: [["Bonus", +500], ["Transfer to Hiba", -150], ["Internet plan", -25]] },
     { id: 1004, username: "omar", name: "Omar", password: "123456", balance: 760.0,
@@ -98,7 +98,7 @@
       footer.className = "site-footer";
       footer.innerHTML =
         '<div class="mark">' + logo() + "IronVault Bank</div>" +
-        "<div>A university security project on the <b>OWASP Top 10:2025</b> in banking systems.</div>" +
+        "<div>A security project on the <b>OWASP Top 10:2025</b> in banking systems, by Hiba Al-Shawish.</div>" +
         "<div>IronVault Bank is fictional and not affiliated with any real bank. Never test a system you don't have written permission to test.</div>";
     }
   }
