@@ -98,7 +98,6 @@
       footer.className = "site-footer";
       footer.innerHTML =
         '<div class="mark">' + logo() + "IronVault Bank</div>" +
-        "<div>A security project on the <b>OWASP Top 10:2025</b> in banking systems, by Hiba Al-Shawish.</div>" +
         "<div>IronVault Bank is fictional and not affiliated with any real bank. Never test a system you don't have written permission to test.</div>";
     }
   }
